@@ -33,14 +33,6 @@ Repository
 SQLite
 ```
 
-Consulte:
-
-- [`docs/c4-contexto.md`](docs/c4-contexto.md) — C4 Nível 1;
-- [`docs/c4-container.md`](docs/c4-container.md) — C4 Nível 2;
-- [`docs/adr/001-escolha-arquitetura-mvc.md`](docs/adr/001-escolha-arquitetura-mvc.md);
-- [`docs/adr/002-patterns-pagamento-promocao-conexao.md`](docs/adr/002-patterns-pagamento-promocao-conexao.md);
-- [`docs/defesa-projeto.md`](docs/defesa-projeto.md).
-
 ## Design Patterns
 
 | Pattern | Implementação | Finalidade |
