@@ -1,0 +1,15 @@
+@startuml C4_Contexto
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Pizzaria Interativa - C4 Nível 1: Contexto
+
+Person(cliente, "Cliente", "Pessoa que monta e finaliza um pedido na pizzaria.")
+System(pizzaria, "Sistema Pizzaria Interativa", "MVP desktop em Python para montar pedidos, aplicar promoções, calcular pagamento e controlar estoque.")
+SystemDb_Ext(sqlite, "Banco SQLite", "Armazena o catálogo e o estoque dos produtos.")
+
+Rel(cliente, pizzaria, "Seleciona pizzas/adicionais, informa entrega e pagamento")
+Rel(pizzaria, sqlite, "Consulta produtos e atualiza estoque", "SQLite")
+
+@enduml

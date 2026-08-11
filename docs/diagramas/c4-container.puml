@@ -1,0 +1,26 @@
+@startuml C4_Container
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+
+title Pizzaria Interativa - C4 Nível 2: Containers
+
+Person(cliente, "Cliente", "Usuário do sistema.")
+
+System_Boundary(sistema, "Pizzaria Interativa") {
+    Container(gui, "Interface Gráfica", "Python / Tkinter", "Exibe o cardápio, carrinho e dados de entrega/pagamento.")
+    Container(controller, "Controller", "Python", "Coordena as ações da interface e encaminha chamadas.")
+    Container(service, "Service", "Python", "Executa regras de negócio, estoque, promoção e fechamento.")
+    Container(patterns, "Strategies e Decorators", "Python", "Strategy calcula pagamento; Decorator acrescenta desconto de fidelidade.")
+    Container(repo, "Repository", "Python", "Isola acesso e persistência de produtos.")
+    ContainerDb(db, "SQLite", "SQLite", "Catálogo e estoque.")
+}
+
+Rel(cliente, gui, "Interage")
+Rel(gui, controller, "Solicita operações")
+Rel(controller, service, "Delega regras de negócio")
+Rel(service, patterns, "Usa")
+Rel(service, repo, "Consulta e atualiza produtos")
+Rel(repo, db, "SQL")
+
+@enduml
